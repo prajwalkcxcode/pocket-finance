@@ -60,3 +60,5 @@ android/.idea/
 # Cache
 .cache/
 .parcel-cache/
+
+.vercel
