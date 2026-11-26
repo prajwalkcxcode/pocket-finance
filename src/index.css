@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+/* Enable class-based dark mode for Tailwind v4 */
+@custom-variant dark (&:is(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* pocket. design tokens */
+  --color-bg-dark: #0a0a0a;
+  --color-surface-dark: #111111;
+  --color-card-dark: #161616;
+  --color-border-dark: #222222;
+  --color-muted-dark: #666666;
+  --color-text-dark: #e8e8e8;
+  --color-text-secondary-dark: #888888;
+
+  --color-bg-light: #f7f7f6;
+  --color-surface-light: #ffffff;
+  --color-card-light: #ffffff;
+  --color-border-light: #e5e5e5;
+  --color-muted-light: #9ca3af;
+  --color-text-light: #111111;
+  --color-text-secondary-light: #6b7280;
+
+  --color-green-primary: #22c55e;
+  --color-green-muted: #16a34a;
+  --color-green-subtle: #dcfce7;
+  --color-red-primary: #ef4444;
+  --color-red-muted: #dc2626;
+  --color-red-subtle: #fee2e2;
+  --color-amber-primary: #f59e0b;
+  --color-amber-subtle: #fef3c7;
+  --color-blue-primary: #3b82f6;
+  --color-blue-subtle: #dbeafe;
+}
+
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    @apply antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    /* Smooth theme transitions */
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  body {
+    @apply m-0 p-0;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+    transition: background-color 0.25s ease, color 0.2s ease;
+  }
+
+  /* Smooth color transitions for all elements on theme toggle */
+  *,
+  *::before,
+  *::after {
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+  }
+
+  /* But don't slow down transforms / animations */
+  .no-theme-transition,
+  [data-motion],
+  [style*="transform"] {
+    transition: none !important;
+  }
+
+  /* Hide native number input spinners globally */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  /* Dark mode */
+  .dark body, body.dark {
+    @apply bg-zinc-950 text-zinc-100;
+  }
+
+  /* Light mode */
+  body {
+    @apply bg-stone-50 text-zinc-900;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-zinc-300 dark:bg-zinc-700 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-zinc-400 dark:bg-zinc-600;
+  }
+}
+
+@layer utilities {
+  .financial-card {
+    @apply rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4;
+  }
+
+  .financial-card-hover {
+    @apply rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4 transition-all duration-200 hover:border-zinc-300 dark:hover:border-zinc-700 hover:shadow-sm;
+  }
+
+  .text-positive {
+    @apply text-green-600 dark:text-green-400;
+  }
+
+  .text-negative {
+    @apply text-red-500 dark:text-red-400;
+  }
+
+  .text-warning {
+    @apply text-amber-500 dark:text-amber-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 font-medium text-sm transition-all duration-150 hover:opacity-90 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium text-sm transition-all duration-150 hover:bg-zinc-50 dark:hover:bg-zinc-700 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-zinc-600 dark:text-zinc-400 font-medium text-sm transition-all duration-150 hover:bg-zinc-100 dark:hover:bg-zinc-800 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-red-500 text-white font-medium text-sm transition-all duration-150 hover:bg-red-600 active:scale-95 disabled:opacity-50;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-900 dark:text-zinc-100 text-sm placeholder-zinc-400 dark:placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900 dark:focus:ring-zinc-400 focus:border-transparent transition-all duration-150;
+  }
+
+  .label-field {
+    @apply block text-xs font-medium text-zinc-600 dark:text-zinc-400 mb-1.5;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-zinc-900 dark:text-zinc-50 tracking-tight;
+  }
+
+  .amount-large {
+    @apply text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50;
+  }
+
+  .amount-medium {
+    @apply text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50;
+  }
+}
