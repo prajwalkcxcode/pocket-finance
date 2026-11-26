@@ -10,6 +10,7 @@ import {
   toPaisa, startOfDay, endOfDay, startOfMonth, endOfMonth,
   startOfWeek, generateId
 } from '../lib/finance'
+import { syncWidgetData } from '../lib/widgetBridge'
 
 interface AppState {
   // Data
@@ -163,6 +164,9 @@ export const useStore = create<AppState>()((set, get) => ({
 
       // Apply theme to DOM
       get().setTheme(theme)
+
+      // Sync data with mobile home widget
+      syncWidgetData(get().getFinancialSummary(), accounts, get().getTransactionsWithDetails(5)).catch(() => {})
     } catch (error) {
       console.error('Failed to initialize store:', error)
       set({ isLoading: false, isInitialized: true })
@@ -238,6 +242,7 @@ export const useStore = create<AppState>()((set, get) => ({
   loadTransactions: async () => {
     const transactions = await db.transactions.orderBy('date').reverse().toArray()
     set({ transactions })
+    syncWidgetData(get().getFinancialSummary(), get().accounts, get().getTransactionsWithDetails(5)).catch(() => {})
   },
 
   addTransaction: async (txData) => {

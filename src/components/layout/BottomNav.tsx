@@ -4,7 +4,8 @@ import {
   LayoutDashboard, ArrowLeftRight, Wallet, Plus, Menu,
   X, ArrowDownLeft, ArrowUpRight, Compass, Target,
   HandCoins, CalendarClock, BarChart3, Sparkles, Flame,
-  ShieldAlert, Settings, HardDrive, PieChart, Sun, Moon
+  ShieldAlert, Settings, HardDrive, PieChart, Sun, Moon,
+  Smartphone
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Modal } from '../ui/Modal'
@@ -32,6 +33,7 @@ export function BottomNav() {
     { label: 'Smart Advice', path: '/advice', icon: Sparkles },
     { label: 'No-Spend Challenge', path: '/challenge', icon: Flame },
     { label: 'Affordability Check', path: '/affordability', icon: ShieldAlert },
+    { label: 'Mobile Widget', path: '/widget', icon: Smartphone },
     { label: 'Settings', path: '/settings', icon: Settings },
     { label: 'Backup & Restore', path: '/backup', icon: HardDrive },
   ]

@@ -14,6 +14,7 @@ import { CategoryIcon } from '../components/ui/CategoryIcon'
 import { AddExpenseForm } from '../components/forms/AddExpenseForm'
 import { AddIncomeForm } from '../components/forms/AddIncomeForm'
 import { AddTransferForm } from '../components/forms/AddTransferForm'
+import { MobileWidgetCard } from '../components/ui/MobileWidgetCard'
 
 export default function Dashboard() {
   const navigate = useNavigate()
@@ -96,6 +97,11 @@ export default function Dashboard() {
             <span>Add Income</span>
           </button>
         </div>
+      </div>
+
+      {/* Mobile Glance Widget (Interactive 1-Tap Widget for Mobile Use) */}
+      <div className="block lg:hidden">
+        <MobileWidgetCard initialSize="medium" showControls={true} />
       </div>
 
       {/* Financial Alerts */}

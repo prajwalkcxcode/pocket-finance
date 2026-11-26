@@ -22,6 +22,7 @@ const Challenge = lazy(() => import('./pages/Challenge'))
 const AffordabilityChecker = lazy(() => import('./pages/AffordabilityChecker'))
 const Settings = lazy(() => import('./pages/Settings'))
 const Backup = lazy(() => import('./pages/Backup'))
+const WidgetPage = lazy(() => import('./pages/WidgetPage'))
 
 function PageLoader() {
   return (
@@ -148,6 +149,11 @@ export default function App() {
           <Route path="backup" element={
             <Suspense fallback={<PageLoader />}>
               <Backup />
+            </Suspense>
+          } />
+          <Route path="widget" element={
+            <Suspense fallback={<PageLoader />}>
+              <WidgetPage />
             </Suspense>
           } />
           <Route path="*" element={<Navigate to="/" replace />} />

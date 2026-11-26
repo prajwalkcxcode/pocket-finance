@@ -3,7 +3,7 @@ import {
   LayoutDashboard, ArrowLeftRight, ArrowDownLeft, ArrowUpRight,
   Wallet, PieChart, Compass, Target, HandCoins, CalendarClock,
   BarChart3, Sparkles, Flame, ShieldAlert, Settings, HardDrive,
-  Sun, Moon
+  Sun, Moon, Smartphone
 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useStore } from '../../store/useStore'
@@ -38,6 +38,7 @@ export function Sidebar() {
         { label: 'Smart Advice', path: '/advice', icon: Sparkles },
         { label: 'No-Spend Challenge', path: '/challenge', icon: Flame },
         { label: 'Affordability Check', path: '/affordability', icon: ShieldAlert },
+        { label: 'Mobile Widget', path: '/widget', icon: Smartphone },
       ]
     },
     {
