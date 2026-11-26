@@ -5,9 +5,9 @@ import App from './App'
 import './index.css'
 
 // Register Service Worker for offline PWA functionality
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch((err) => {
+    navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
       console.warn('ServiceWorker registration failed: ', err)
     })
   })

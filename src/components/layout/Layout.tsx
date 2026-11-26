@@ -1,6 +1,7 @@
 import { Outlet } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { BottomNav } from './BottomNav'
+import { PWAInstallBanner } from '../ui/PWAInstallBanner'
 
 export default function Layout() {
   return (
@@ -19,6 +20,9 @@ export default function Layout() {
 
       {/* Mobile Bottom Navigation */}
       <BottomNav />
+
+      {/* PWA 1-Tap Mobile Install Banner */}
+      <PWAInstallBanner />
     </div>
   )
 }

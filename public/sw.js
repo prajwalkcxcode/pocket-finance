@@ -1,11 +1,13 @@
 // pocket. Service Worker for offline-first caching
-const CACHE_NAME = 'pocket-cache-v1'
+const CACHE_NAME = 'pocket-cache-v2'
 
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/manifest.json',
   '/favicon.svg',
+  '/icon-192.png',
+  '/icon-512.png',
 ]
 
 self.addEventListener('install', (event) => {
